@@ -73,7 +73,7 @@ Each slot file is a JSON object with a `player` entry holding `gold`, `health`, 
 `all_skills` in `screens/skills_screen.py` defines 12 skills with a maximum level, a point cost per level and prerequisites. In the code, a few of them take effect from the player's saved skill levels:
 
 - `additional_gold` and `additional_health` raise starting gold and health by 100 per level (`Player.start_level`).
-- `damage_boost` raises tower damage by 5% per level, `attack_speed` is added every frame to each tower's `attack_speed`, the frames between shots, so it slows towers down, and `tower_build_discount` takes 10 gold per level off a build (`TowerManager`).
+- `damage_boost` raises tower damage by 5% per level, `attack_speed` takes one frame per level off the 20 frames between a new tower's shots, and `tower_build_discount` takes 10 gold per level off a build (`TowerManager`).
 
 The other skills are listed on the skills screen but nothing reads them yet.
 

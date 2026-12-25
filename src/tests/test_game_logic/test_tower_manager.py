@@ -41,6 +41,21 @@ class TestTowerManager(unittest.TestCase):
         self.tower_manager.remove_tower(first.id)  # already gone
         self.assertEqual(self.tower_manager.towers, [second])
 
+    def test_attack_speed_skill_makes_towers_fire_more_often(self):
+        def shots_in_two_seconds(skill_level):
+            self.player.skills = {'attack_speed': skill_level}
+            manager = TowerManager(self.player)
+            manager.add_tower(0, 0)
+            projectiles = ProjectileManager()
+            enemy = BasicEnemy([(40, 0), (400, 0)])
+            for _ in range(120):
+                manager.update([enemy], projectiles)
+            return len(projectiles.projectiles)
+
+        # One frame less between shots per level: 20 frames unskilled, 12 at the maximum level of 8
+        self.assertEqual(shots_in_two_seconds(0), 6)
+        self.assertEqual(shots_in_two_seconds(8), 10)
+
     def test_update_towers(self):
         # A tower fires at an enemy in range, then waits out its cooldown
         projectiles = ProjectileManager()
