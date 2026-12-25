@@ -59,7 +59,7 @@ class GameStateTransitionHandler:
             self.game.UI_manager.level_end_screen = LevelCompletionScreen(self.game.UI_manager, screen_type='defeat')
         self.game.UI_manager.level_end_screen.screen_type = 'defeat'
         self.game.UI_manager.level_end_screen.open_screen()
-        self.game.UI_manager.campaign_map.update_player_progress(self.game.player.player_data['unlocked_levels'])
+        self.game.UI_manager.campaign_map.update_player_progress(self.game.player.unlocked_levels)
 
 
 class GameStateManager:
