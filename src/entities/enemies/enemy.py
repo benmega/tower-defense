@@ -17,6 +17,7 @@ class Enemy(pygame.sprite.Sprite):
         self.speed = speed
         self.path = path
         self.path_index = 0
+        self.move_remainder = [0.0, 0.0]  # part of a pixel not yet moved, as rect holds whole pixels
         self.active = True
         self.state = 'moving'  # Possible states: 'moving', 'attacking', 'idle', 'finished'
         self.reached_goal = False
@@ -47,11 +48,15 @@ class Enemy(pygame.sprite.Sprite):
         if distance != 0:
             dir_x, dir_y = dir_x / distance, dir_y / distance
 
-        self.rect.x += dir_x * self.speed
-        self.rect.y += dir_y * self.speed
+        step_x = dir_x * self.speed + self.move_remainder[0]
+        step_y = dir_y * self.speed + self.move_remainder[1]
+        self.move_remainder = [step_x - int(step_x), step_y - int(step_y)]
+        self.rect.x += int(step_x)
+        self.rect.y += int(step_y)
 
         if abs(self.rect.x - next_x) <= self.speed and abs(self.rect.y - next_y) <= self.speed:
             self.rect.x, self.rect.y = next_x, next_y
+            self.move_remainder = [0.0, 0.0]
             if self.path_index < len(self.path):
                 self.path_index += 1
 

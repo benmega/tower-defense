@@ -88,12 +88,12 @@ class TowerManager(EntityManager):
         """Applies initial skill effects to a tower upon creation."""
         damage_boost_level = self.player.skills.get('damage_boost', 0)
         tower.damage *= (1 + damage_boost_level * 0.05)  # Assuming each level increases damage by 5%
+        # attack_speed counts the frames between shots, so a faster tower has fewer of them
+        tower.attack_speed = max(1, tower.attack_speed - self.player.skills.get('attack_speed', 0))
 
     def update(self, enemies, projectile_manager):
-        """Updated to consider skills affecting towers during the game."""
+        """Lets every tower attack. Skill effects are applied when a tower is built."""
         for tower in self.towers:
-            attack_speed_increase = self.player.skills.get('attack_speed', 0)
-            tower.attack_speed += attack_speed_increase
             tower.update(enemies, projectile_manager)
 
 

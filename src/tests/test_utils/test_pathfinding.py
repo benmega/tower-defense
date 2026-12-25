@@ -24,18 +24,19 @@ class TestPathfinding(unittest.TestCase):
         self.assertIsNotNone(path, "Path should be found in an obstacle-free grid")
 
     def test_no_path_scenario(self):
-        # Add an obstacle that blocks the path completely
-        obstacles = [(i, 0) for i in range(1, 10)]
+        # Add obstacles that wall the start in completely
+        obstacles = [(1, 0), (0, 1)]
         self.grid = self.create_grid(10, 10, obstacles)
         path = pathfinding.find_path(self.grid, self.start, self.end)
         self.assertIsNone(path, "No path should be found when the destination is completely blocked")
 
     def test_performance_on_large_grid(self):
         large_grid = self.create_grid(100, 100)  # 100x100 grid
-        # Measure the time taken to find a path
-        start_time = time.time()
-        pathfinding.find_path(large_grid, self.start, self.end)
-        end_time = time.time()
+        # Measure the time taken to find a path to the far corner
+        start_time = time.perf_counter()
+        path = pathfinding.find_path(large_grid, self.start, (99, 99))
+        end_time = time.perf_counter()
+        self.assertEqual(len(path), 198)
         self.assertLess(end_time - start_time, 1, "Pathfinding should complete within a reasonable time")
 
     def test_path_optimality(self):
@@ -47,9 +48,12 @@ class TestPathfinding(unittest.TestCase):
     def test_dynamic_obstacles(self):
         # Simulate an obstacle appearing on the previously found path
         path = pathfinding.find_path(self.grid, self.start, self.end)
-        self.grid[path[1][1]][path[1][0]] = 1  # Add obstacle to the second step in the path
+        blocked = path[1]
+        self.grid[blocked[1]][blocked[0]] = 1  # Add obstacle to the second step in the path
         new_path = pathfinding.find_path(self.grid, self.start, self.end)
         self.assertNotEqual(path, new_path, "New path should be different after an obstacle appears")
+        self.assertNotIn(blocked, new_path)
+        self.assertEqual(new_path[-1], self.end)
 
     def tearDown(self):
         # Reset the grid to avoid interference between tests

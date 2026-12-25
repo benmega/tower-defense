@@ -75,4 +75,4 @@ The tests use `unittest`. From the repository root:
 python -m unittest discover -s src/tests
 ```
 
-Some test modules under `src/tests` are unfinished stubs that do not parse, so discovery cannot import them. They are listed in [`src/README.md`](src/README.md#tests).
+The tests open no window and need no sound card.
