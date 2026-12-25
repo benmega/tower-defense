@@ -30,7 +30,7 @@ A level runs like this. Clicking an unlocked marker on the campaign map calls `G
 | `managers/` | `event_manager.py`, `game_state_manager.py`, `ui_manager.py`, `level_manager.py`, `enemy_manager.py`, `tower_manager.py`, `projectile_manager.py`, `collision_manager.py`, `audio_manager.py` and `entity_manager.py` (a base class holding a sprite group). |
 | `screens/` | `screen.py` (base class with a background and a Return button), `main_menu.py`, `campain_map.py` (note the spelling; the campaign map and its scrolling camera), `level_completion.py` (the end-of-level overlay, for both completion and defeat), `skills_screen.py`, `options_screen.py`, `game_data_screen.py` (save and load slots). |
 | `effects/` | `damage_effects.py`: `AoeDamageEffect`, an area-of-effect sprite that `FlameTower` creates but does not yet draw. |
-| `utils/` | `helpers.py` (`load_scaled_image`, which most screens and entities use to load images). |
+| `utils/` | `helpers.py` (`load_scaled_image`, which most screens and entities use to load images) and `pathfinding.py`. |
 | `save_data/` | `savegame_slot1.json` to `savegame_slot6.json`. |
 | `tests/` | The unit tests. |
 
@@ -93,7 +93,7 @@ These files contain only commented-out TODO bodies and do not parse, so they can
 
 Some modules are stubs or are not wired into the game:
 
-- `utils/pathfinding.py` has an empty `find_path`; enemies follow the fixed path from the level data. `utils/collision.py` is not imported anywhere, and `utils/constants.py`, `utils/math_utils.py` and `utils/rendering.py` are empty.
+- `utils/pathfinding.py` has a grid `find_path` that the game does not call; enemies follow the fixed path from the level data. `utils/collision.py` is not imported anywhere, and `utils/constants.py`, `utils/math_utils.py` and `utils/rendering.py` are empty.
 - In `managers/`, `ai_manager.py` and `input_manager.py` are fully commented out, `animation_manager.py` holds only a docstring, and `asset_manager.py`, `scene_manager.py` and `screen_manager.py` are not used by the game.
 - `entities/gems/`, `entities/power_ups/`, `entities/obstacles/`, `entities/projectiles/bullet.py` and `entities/projectiles/missile.py` are not imported by the game. `entities/movable_entity.py` and `entities/projectiles/projectile_types.py` are empty.
 - Towers have `upgrade_level`, `upgrade_effects` and `sell_value` attributes, and `TowerManager` has `upgrade_tower` and `remove_tower`, but `Tower` has no `upgrade` method and no screen calls these, so towers cannot be upgraded or sold in the game.
