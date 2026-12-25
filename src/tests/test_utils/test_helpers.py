@@ -2,15 +2,14 @@
 import unittest
 from src.utils import helpers
 import os
-import pygame
+from src.tests import support
 
 class TestHelpers(unittest.TestCase):
     @classmethod
     def setUpClass(cls):
-        # Initialize Pygame to test image loading
-        pygame.init()
-        # Ensure there's an example image file in the correct directory for testing
-        cls.example_image_path = 'path/to/valid/image.png'
+        support.init_display()
+        # An image the game ships, relative to the repository root like every asset path
+        cls.example_image_path = 'assets/images/towers/basic_tower.png'
         cls.expected_dimensions = (64, 64)  # Example expected dimensions after scaling
 
     def test_load_scaled_image(self):
@@ -22,19 +21,6 @@ class TestHelpers(unittest.TestCase):
         self.assertIsNotNone(image, "The loaded image should not be None")
         self.assertEqual(image.get_size(), self.expected_dimensions, "The image dimensions should match the expected dimensions")
 
-    def test_other_helper_function(self):
-        # This is a placeholder for testing another utility function. Replace 'other_helper_function'
-        # and 'expected_result' with actual function name and expected result.
-        result = helpers.other_helper_function()
-        expected_result = ...
-        self.assertEqual(result, expected_result, "The result should match the expected result")
-
-    @classmethod
-    def tearDownClass(cls):
-        # Quit Pygame when tests are done
-        pygame.quit()
-
-# Add more test methods for other helper functions as needed
 
 if __name__ == '__main__':
     unittest.main()

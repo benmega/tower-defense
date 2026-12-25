@@ -1,35 +1,61 @@
 # test_tower_manager.py
 import unittest
-from src.game.tower_manager import TowerManager
-from src.entities.towers.tower import Tower
+
+import pygame
+
+from src.tests import support
+from src.entities.Player import Player
+from src.entities.enemies.basic_enemy import BasicEnemy
+from src.entities.towers.tower_types import BasicTower, SniperTower
+from src.managers.projectile_manager import ProjectileManager
+from src.managers.tower_manager import TowerManager
+
 
 class TestTowerManager(unittest.TestCase):
     def setUp(self):
-        # Setup a TowerManager instance for each test
-        self.tower_manager = TowerManager()
+        support.init_display()
+        pygame.mixer.init()  # The manager loads its build sound
+        self.player = Player(None, None)
+        self.tower_manager = TowerManager(self.player)
 
     def test_add_tower(self):
-        # Test adding a tower
-        tower = Tower(x=5, y=5, attack_range=100, damage=10, attack_speed=1)
-        self.tower_manager.add_tower(tower)
-        self.assertIn(tower, self.tower_manager.towers)
-        # TODO: Add more assertions to check if the tower is added correctly
+        self.tower_manager.select_tower_type('Sniper')
+        self.tower_manager.add_tower(66, 74)
+        [tower] = self.tower_manager.get_towers()
+        self.assertIsInstance(tower, SniperTower)
+        self.assertEqual((tower.x, tower.y), (66, 74))
+
+    def test_add_tower_with_damage_boost(self):
+        self.player.skills = {'damage_boost': 2}
+        self.tower_manager.add_tower(0, 0)
+        self.assertAlmostEqual(self.tower_manager.towers[0].damage, 11)
 
     def test_remove_tower(self):
-        # Test removing a tower
-        tower = Tower(x=5, y=5, attack_range=100, damage=10, attack_speed=1)
-        self.tower_manager.add_tower(tower)
-        self.tower_manager.remove_tower(tower)
-        self.assertNotIn(tower, self.tower_manager.towers)
-        # TODO: Add more tests for removing towers, including edge cases
+        self.tower_manager.add_tower(0, 0)
+        self.tower_manager.add_tower(66, 74)
+        first, second = self.tower_manager.towers
+        self.assertIsInstance(first, BasicTower)
+
+        self.tower_manager.remove_tower(first.id)
+        self.assertEqual(self.tower_manager.towers, [second])
+        self.tower_manager.remove_tower(first.id)  # already gone
+        self.assertEqual(self.tower_manager.towers, [second])
 
     def test_update_towers(self):
-        # Test updating towers, like their attack logic
-        # TODO: Setup scenarios for updating towers and add assertions
+        # A tower fires at an enemy in range, then waits out its cooldown
+        projectiles = ProjectileManager()
+        enemy = BasicEnemy([(40, 0), (400, 0)])
+        self.tower_manager.add_tower(0, 0)
+        frames_between_shots = self.tower_manager.towers[0].attack_speed
 
-    def tearDown(self):
-        # Teardown if necessary
-        pass
+        for _ in range(frames_between_shots):
+            self.tower_manager.update([enemy], projectiles)
+        self.assertEqual(len(projectiles.projectiles), 1)
+        self.assertIs(projectiles.projectiles[0].target, enemy)
+
+        self.tower_manager.update([enemy], projectiles)
+        self.assertEqual(len(projectiles.projectiles), 2)
+
 
 if __name__ == '__main__':
     unittest.main()

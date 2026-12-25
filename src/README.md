@@ -87,7 +87,7 @@ python -m unittest discover -s src/tests
 
 They are grouped by area: `test_board/`, `test_entities/` (`enemies/`, `projectiles/`, `towers/`), `test_game_logic/`, `test_utils/`, `utils/` and `integration_tests/`.
 
-These files contain only commented-out TODO bodies and do not parse, so they cannot be imported: `integration_tests/test_game_flow.py`, `test_board/test_board_layout.py`, `test_board/test_game_board.py`, `test_game_logic/test_level.py` and `test_game_logic/test_tower_manager.py`. `conftest.py` is also a copy of a pathfinding test stub that does not parse.
+`support.py` switches pygame to its dummy video and audio drivers, so the tests open no window. Run them from the repository root, because the game loads its assets relative to the working directory.
 
 ## Placeholders and unused code
 
