@@ -21,6 +21,16 @@ class TestBasicEnemy(unittest.TestCase):
         self.enemy.move()
         self.assertEqual(self.enemy.rect.topleft, (1, 0))
 
+    def test_slowed_enemy_moves_at_half_speed_in_every_direction(self):
+        for start, end in [((0, 0), (100, 0)), ((100, 0), (0, 0)), ((0, 0), (0, 100)), ((0, 100), (0, 0))]:
+            with self.subTest(start=start, end=end):
+                enemy = BasicEnemy([start, end])
+                enemy.move()  # reaches the first path point, where it spawned
+                enemy.apply_slow_effect(percentage_reduction=0.5, duration=60)
+                for _ in range(20):
+                    enemy.update()
+                self.assertEqual(abs(enemy.rect.x - start[0]) + abs(enemy.rect.y - start[1]), 10)
+
     def test_health_reduction(self):
         # Test if health reduces correctly when taking damage
         initial_health = self.enemy.health
