@@ -1,4 +1,3 @@
-<<<<<<< HEAD
 # Python
 __pycache__/
 *.py[cod]
@@ -26,7 +25,7 @@ MANIFEST
 
 # PyInstaller
 *.manifest
-*.spec
+*.spec.build
 
 # Virtual environments
 venv/
@@ -37,13 +36,13 @@ env/
 # IDE
 .vscode/
 .idea/
+*.iml
 *.swp
 *.swo
 *~
 .DS_Store
 
 # OS
-.DS_Store
 Thumbs.db
 
 # Testing
@@ -55,26 +54,4 @@ htmlcov/
 *.log
 .env
 .env.local
-=======
-# PyInstaller build artifacts
-build/
-dist/
-*.spec.build
-*.egg-info/
-__pycache__/
-*.pyc
-*.pyo
-.Python
-env/
-venv/
-
-# PyCharm
-.idea/
-*.iml
-
-# VS Code
-.vscode/
-
-# Local settings
 .claude/settings.local.json
->>>>>>> claude/busy-visvesvaraya-31e7fc
