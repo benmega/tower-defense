@@ -1,9 +1,0 @@
-{
-  "permissions": {
-    "allow": [
-      "Bash(mkdir -p 'C:/Users/Ben/ProgrammingProjects/towerDefense/.claude/skills/launch')",
-      "Bash(cp -r 'C:/Users/Ben/ProgrammingProjects/towerDefense/tools/launch'/* 'C:/Users/Ben/ProgrammingProjects/towerDefense/.claude/skills/launch')",
-      "Read(//c/Users/Ben/ProgrammingProjects/towerDefense/.claude/skills/**)"
-    ]
-  }
-}
