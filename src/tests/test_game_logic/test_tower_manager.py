@@ -1,12 +1,15 @@
 # test_tower_manager.py
 import unittest
+from unittest.mock import patch
 
 import pygame
 
 from src.tests import support
+from src.config.config import TOWER_TYPES, PROJECTILE_TYPES, ENEMY_GOLD_VALUE
 from src.entities.Player import Player
 from src.entities.enemies.basic_enemy import BasicEnemy
 from src.entities.towers.tower_types import BasicTower, SniperTower
+from src.managers.collision_manager import CollisionManager
 from src.managers.projectile_manager import ProjectileManager
 from src.managers.tower_manager import TowerManager
 
@@ -17,6 +20,36 @@ class TestTowerManager(unittest.TestCase):
         pygame.mixer.init()  # The manager loads its build sound
         self.player = Player(None, None)
         self.tower_manager = TowerManager(self.player)
+
+    def fire_and_land(self, tower_type, enemy):
+        """Builds a tower next to the enemy and runs the game's frame steps until its first shot hits."""
+        self.tower_manager.towers = []
+        self.tower_manager.select_tower_type(tower_type)
+        self.tower_manager.add_tower(0, 0)
+        projectiles = ProjectileManager()
+        with patch.object(enemy, 'take_damage', wraps=enemy.take_damage) as take_damage:
+            for _ in range(60):
+                self.tower_manager.update([enemy], projectiles)
+                projectiles.update_entities()
+                CollisionManager().handle_group_collisions([enemy], projectiles.projectiles)
+                if take_damage.called:
+                    break
+        take_damage.assert_any_call(PROJECTILE_TYPES[tower_type]['damage'])
+
+    def test_every_tower_type_fires_and_hits(self):
+        for tower_type in TOWER_TYPES:
+            with self.subTest(tower_type):
+                self.fire_and_land(tower_type, BasicEnemy([(20, 0), (400, 0)]))
+
+    def test_frost_tower_slows_enemy(self):
+        enemy = BasicEnemy([(20, 0), (400, 0)])
+        self.fire_and_land('Frost', enemy)
+        self.assertEqual(enemy.speed, enemy.original_speed * 0.5)
+
+    def test_gold_boost_tower_raises_enemy_gold(self):
+        enemy = BasicEnemy([(20, 0), (400, 0)])
+        self.fire_and_land('GoldBoost', enemy)
+        self.assertEqual(enemy.gold_value, int(ENEMY_GOLD_VALUE * 1.2))
 
     def test_add_tower(self):
         self.tower_manager.select_tower_type('Sniper')

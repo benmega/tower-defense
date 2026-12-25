@@ -75,13 +75,6 @@ class FrostTower(Tower):
         self.slow_percentage = 0.5  # 50% reduction in speed
         self.slow_duration = 60  # Duration of slow effect in frames or ticks
 
-    def attack(self, target, projectile_manager):
-        """
-        Create a projectile and target the specified enemy.
-        """
-        target_x, target_y = target.rect.x, target.rect.y
-        projectile_manager.create_projectile(self.x, self.y, self.projectile_type, target, effect='slow')
-
 class ElectricTower(Tower):
     def __init__(self, x, y):
         super().__init__(x, y, tower_type='Electric')
@@ -139,12 +132,6 @@ class SpeedBoostTower(Tower):
 class GoldBoostTower(Tower):
     def __init__(self, x, y):
         super().__init__(x, y, tower_type='GoldBoost')
-
-    def attack(self, target, projectile_manager):
-        projectile_manager.create_projectile(
-            self.x, self.y, self.projectile_type, target,
-            effect='gold_boost'
-        )
 
 
 class DebuffTower(Tower):
